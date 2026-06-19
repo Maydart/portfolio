@@ -254,8 +254,9 @@
 .illus {
     position: absolute;
     pointer-events: none;
-    z-index: 0;
-    opacity: 0.15;
+    z-index: 2;
+    opacity: 0.85;
+    filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.3));
 }
 
 .illus img {
@@ -264,48 +265,48 @@
 }
 
 .illus-fleur-1 {
-    width: clamp(150px, 20vw, 320px);
-    top: 8%;
-    right: 5%;
+    width: clamp(100px, 14vw, 220px);
+    top: 15%;
+    right: -3%;
     animation: drift 12s ease-in-out infinite;
+    transform: rotate(10deg);
 }
 
 .illus-fleur-2 {
-    width: clamp(100px, 14vw, 220px);
-    bottom: 15%;
-    left: 8%;
+    width: clamp(80px, 12vw, 180px);
+    bottom: 10%;
+    left: -2%;
     animation: drift 10s ease-in-out infinite reverse;
-    transform: rotate(30deg);
+    transform: rotate(-20deg);
 }
 
 .illus-pilier-1 {
-    width: clamp(80px, 10vw, 180px);
-    top: 5%;
-    left: 3%;
+    width: clamp(50px, 6vw, 100px);
+    top: 20%;
+    left: -1%;
     animation: float 9s ease-in-out infinite;
 }
 
 .illus-pilier-2 {
-    width: clamp(100px, 12vw, 200px);
-    bottom: 10%;
-    right: 6%;
+    width: clamp(60px, 7vw, 120px);
+    bottom: 8%;
+    right: -1%;
     animation: float 11s ease-in-out infinite reverse;
 }
 
 .illus-fleur-3 {
-    width: clamp(120px, 16vw, 260px);
-    top: 30%;
-    right: 10%;
+    width: clamp(90px, 12vw, 200px);
+    top: 25%;
+    right: -2%;
     animation: drift 14s ease-in-out infinite;
     transform: rotate(-15deg);
 }
 
 .illus-pilier-3 {
-    width: clamp(70px, 8vw, 140px);
-    bottom: 20%;
-    left: 12%;
+    width: clamp(45px, 5vw, 90px);
+    bottom: 25%;
+    left: -1%;
     animation: float 8s ease-in-out infinite;
-    opacity: 0.1;
 }
 
 /* Override purple section deco colors */

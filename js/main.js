@@ -179,19 +179,30 @@ if (marqueeTrack) {
     });
 }
 
-/* ===== VIDEO AUTOPLAY ON SCROLL ===== */
+/* ===== VIDEO PLAY BEHAVIOR ===== */
 document.querySelectorAll('.card-media video').forEach(video => {
     video.addEventListener('loadeddata', () => video.classList.add('loaded'));
 
-    ScrollTrigger.create({
-        trigger: video,
-        start: 'top 90%',
-        end: 'bottom 10%',
-        onEnter: () => video.play(),
-        onLeave: () => video.pause(),
-        onEnterBack: () => video.play(),
-        onLeaveBack: () => video.pause()
-    });
+    if (isMobile) {
+        video.removeAttribute('autoplay');
+        video.pause();
+        video.parentElement.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            if (video.paused) {
+                video.play();
+            } else {
+                video.pause();
+            }
+        });
+    } else {
+        video.pause();
+        const card = video.closest('.project-card');
+        if (card) {
+            card.addEventListener('mouseenter', () => video.play());
+            card.addEventListener('mouseleave', () => { video.pause(); video.currentTime = 0; });
+        }
+    }
 });
 
 /* ===== TILT ON PROJECT CARDS ===== */
