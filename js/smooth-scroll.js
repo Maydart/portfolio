@@ -1,9 +1,11 @@
-/* ===== SMOOTH SCROLL WITH LERP (inertia/deceleration) ===== */
+/* ===== SMOOTH SCROLL WITH LERP (desktop only) ===== */
 (function () {
+    const isMobile = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+    if (isMobile) return;
+
     let current = window.scrollY;
     let target = window.scrollY;
     const ease = 0.08;
-    let rafId = null;
 
     function lerp(a, b, t) {
         return a + (b - a) * t;
@@ -20,7 +22,7 @@
 
         if (ScrollTrigger) ScrollTrigger.update();
 
-        rafId = requestAnimationFrame(update);
+        requestAnimationFrame(update);
     }
 
     window.addEventListener('wheel', function (e) {
@@ -36,16 +38,5 @@
         }
     });
 
-    let touchStart = 0;
-    window.addEventListener('touchstart', function (e) {
-        touchStart = e.touches[0].clientY;
-    }, { passive: true });
-
-    window.addEventListener('touchmove', function (e) {
-        const delta = touchStart - e.touches[0].clientY;
-        touchStart = e.touches[0].clientY;
-        target = Math.max(0, Math.min(target + delta * 1.5, document.body.scrollHeight - window.innerHeight));
-    }, { passive: true });
-
-    rafId = requestAnimationFrame(update);
+    requestAnimationFrame(update);
 })();
