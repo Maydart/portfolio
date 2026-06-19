@@ -309,6 +309,37 @@
     animation: float 8s ease-in-out infinite;
 }
 
+.illus-obj-1 {
+    width: clamp(100px, 12vw, 200px);
+    top: 10%;
+    right: -2%;
+    animation: drift 11s ease-in-out infinite;
+    transform: rotate(8deg);
+}
+
+.illus-line-1 {
+    width: clamp(80px, 10vw, 160px);
+    bottom: 12%;
+    left: -2%;
+    animation: float 10s ease-in-out infinite reverse;
+    transform: rotate(-10deg);
+}
+
+.illus-obj-2 {
+    width: clamp(70px, 9vw, 150px);
+    bottom: 15%;
+    right: -1%;
+    animation: drift 13s ease-in-out infinite reverse;
+}
+
+.illus-line-2 {
+    width: clamp(90px, 11vw, 180px);
+    top: 8%;
+    left: -1%;
+    animation: float 9s ease-in-out infinite;
+    transform: rotate(12deg);
+}
+
 /* Override purple section deco colors */
 .work-section:nth-child(even) .deco,
 #section-storyteller .deco {
