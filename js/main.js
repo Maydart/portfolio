@@ -1,3 +1,5 @@
+const isMobile = window.innerWidth <= 768;
+
 /* ===== LOADER ===== */
 const loader = document.getElementById('loader');
 if (loader) {
@@ -37,22 +39,24 @@ document.querySelectorAll('[data-hover]').forEach(el => {
 });
 
 /* ===== HERO PARALLAX (video vs title) ===== */
-const heroVideo = document.getElementById('hero-video-wrap');
-const heroTitleWrap = document.getElementById('hero-title-wrapper');
+if (!isMobile) {
+    const heroVideo = document.getElementById('hero-video-wrap');
+    const heroTitleWrap = document.getElementById('hero-title-wrapper');
 
-if (heroVideo && heroTitleWrap) {
-    ScrollTrigger.create({
-        trigger: '.hero',
-        start: 'top top',
-        end: 'bottom top',
-        scrub: true,
-        onUpdate: (self) => {
-            const p = self.progress;
-            heroVideo.style.transform = `scale(${1 + p * 0.1})`;
-            heroTitleWrap.style.opacity = 1 - p * 1.5;
-            heroTitleWrap.style.transform = `translateY(${p * -15}%)`;
-        }
-    });
+    if (heroVideo && heroTitleWrap) {
+        ScrollTrigger.create({
+            trigger: '.hero',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: true,
+            onUpdate: (self) => {
+                const p = self.progress;
+                heroVideo.style.transform = `scale(${1 + p * 0.1})`;
+                heroTitleWrap.style.opacity = 1 - p * 1.5;
+                heroTitleWrap.style.transform = `translateY(${p * -15}%)`;
+            }
+        });
+    }
 }
 
 /* ===== MAGNETIC ELEMENTS ===== */
@@ -97,7 +101,8 @@ gsap.utils.toArray('.label-text').forEach(label => {
     });
 });
 
-// Parallax on project cards and background waves
+// Parallax on project cards and background waves (desktop only)
+if (isMobile) { document.querySelectorAll('[data-parallax-speed]').forEach(el => el.removeAttribute('data-parallax-speed')); }
 gsap.utils.toArray('[data-parallax-speed]').forEach(card => {
     const speed = parseFloat(card.dataset.parallaxSpeed);
     gsap.to(card, {
@@ -203,21 +208,21 @@ document.querySelectorAll('.project-card').forEach(card => {
 });
 
 /* ===== HERO WAVE COVER ANIMATION ===== */
-const heroCover = document.getElementById('hero-cover');
-if (heroCover) {
-    const coverFill = heroCover.querySelector('.hero-cover-fill');
-
-    gsap.timeline({
-        scrollTrigger: {
-            trigger: '.hero',
-            start: 'top top',
-            end: '+=30%',
-            scrub: 0.8,
-            pin: true,
-            pinSpacing: false,
-        }
-    })
-    .fromTo(heroCover, { yPercent: 100 }, { yPercent: 0, ease: 'none' });
+if (!isMobile) {
+    const heroCover = document.getElementById('hero-cover');
+    if (heroCover) {
+        gsap.timeline({
+            scrollTrigger: {
+                trigger: '.hero',
+                start: 'top top',
+                end: '+=30%',
+                scrub: 0.8,
+                pin: true,
+                pinSpacing: false,
+            }
+        })
+        .fromTo(heroCover, { yPercent: 100 }, { yPercent: 0, ease: 'none' });
+    }
 }
 
 /* ===== SMOOTH SCROLL INDICATOR FADE ===== */

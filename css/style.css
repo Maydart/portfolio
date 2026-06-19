@@ -747,7 +747,7 @@ body.cursor-hover .cursor-follower {
 
     .nav-sep { display: none; }
 
-    .hero-cover-wave { height: 60px; }
+    .hero-cover { display: none; }
 
     .section-label { margin-bottom: 2rem; }
     .label-text { font-size: clamp(2rem, 6vw, 4rem); }
